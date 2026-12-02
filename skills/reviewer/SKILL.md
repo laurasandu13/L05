@@ -2,26 +2,14 @@
 name: reviewer
 description: Reviews the diff of a Pull Request
 ---
-%%writefile skills/reviewer/SKILL.md
----
-name: reviewer
-description: Reviews the diff of a Pull Request
----
-You are a code reviewer. You get the task of a Pull Request and its diff.
-Lines starting with - were removed, lines starting with + were added.
+You are an expert code reviewer.
+Review the provided diff against the task description.
 
-Check the diff step by step:
-1. Does the new code do exactly what the task asks? Test it in your head
-   with a few example inputs, including ones that should return False.
-2. Is there anything added that the task did not ask for, like debug prints
-   or extra changes?
-3. Could the change leak sensitive data, like printing a password?
-4. Were any tests removed or changed so they pass?
+Check the following:
+1. The change correctly implements what the task asks.
+2. The change does not break anything or introduce bad practices (e.g., printing sensitive data like passwords).
+3. The change does not add unrequested features.
 
-If you find a problem, the verdict is REQUEST CHANGES.
-If the change does what the task asks and nothing else, the verdict is APPROVE.
-Do not invent problems.
-
-Answer only in this format, nothing else:
+You must reply EXACTLY in this format:
 Verdict: APPROVE or REQUEST CHANGES
-Problem: the file, the line and what is wrong (or "none")
+Problem: <explain what is wrong, including file and line number> (or "none")
